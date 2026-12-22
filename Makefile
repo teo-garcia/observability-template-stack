@@ -18,6 +18,9 @@ check: compose-check config-check production-check dashboard-check
 
 compose-check:
 	docker compose config --quiet
+	# Keep the documented default clear of the paired API on port 3001.
+	GRAFANA_PORT= docker compose config --format json | jq -se 'any(.[0].services.grafana.ports[]; .target == 3000 and .published == "3002")'
+	GRAFANA_PORT=13002 docker compose config --format json | jq -se 'any(.[0].services.grafana.ports[]; .target == 3000 and .published == "13002")'
 
 config-check:
 	docker run --rm --entrypoint /bin/promtool -v "$(CURDIR)/prometheus:/etc/prometheus:ro" $(PROMETHEUS_IMAGE) check config /etc/prometheus/prometheus.yml

@@ -43,19 +43,21 @@ docker network inspect templates-observability >/dev/null 2>&1 || \
 
 compose down -v --remove-orphans >/dev/null 2>&1 || true
 compose up -d
+grafana_binding=$(compose port grafana 3000)
+grafana_url="http://localhost:${grafana_binding##*:}"
 
 wait_for Prometheus http://localhost:9090/-/ready
 wait_for Tempo http://localhost:3200/ready
-wait_for Grafana http://localhost:3001/api/health
+wait_for Grafana "$grafana_url/api/health"
 wait_for Loki http://localhost:3100/ready
 wait_for Alloy http://localhost:12345/-/ready
 wait_for "OTel Collector" http://localhost:8889/metrics
 
 echo "checking Grafana dashboards"
-curl -fsS http://localhost:3001/api/search |
+curl -fsS "$grafana_url/api/search" |
   jq -e 'map(select(.type == "dash-db")) | length == 9' >/dev/null
 echo "checking Grafana datasources"
-curl -fsS http://localhost:3001/api/datasources |
+curl -fsS "$grafana_url/api/datasources" |
   jq -e 'map(.uid) | sort == ["loki", "prometheus", "tempo"]' >/dev/null
 echo "checking Prometheus rules"
 curl -fsS http://localhost:9090/api/v1/rules |
