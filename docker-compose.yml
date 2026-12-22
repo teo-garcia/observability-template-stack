@@ -74,7 +74,7 @@ services:
       GF_PLUGINS_PREINSTALL: grafana-exploretraces-app@2.2.0
       GF_PLUGINS_PREINSTALL_AUTO_UPDATE: "false"
     ports:
-      - "3001:3000"
+      - "${GRAFANA_PORT:-3002}:3000"
     volumes:
       - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro

@@ -61,8 +61,11 @@ curl http://localhost:8000/health/live
 curl http://localhost:8000/
 ```
 
-Grafana starts on `http://localhost:3001`. Anonymous Viewer access is enabled
-for local template practice only.
+Local Grafana starts on `http://localhost:3002`, leaving port 3001 free for
+the paired backend. Anonymous Viewer access is enabled for local use.
+To choose a different port, run `GRAFANA_PORT=13002 make up` and substitute
+that port in the local URLs below. The smoke test reads the published port
+from Docker Compose.
 
 For the compact operations profile, set a Grafana password and start the
 separate production Compose file:
@@ -83,7 +86,7 @@ documented retention, sampling, cardinality, CPU, and memory limits. Read the
 
 | Tool | URL | Role |
 | --- | --- | --- |
-| Grafana | `http://localhost:3001` | Dashboards, Explore, logs, traces, and metrics UI |
+| Grafana | `http://localhost:3002` | Dashboards, Explore, logs, traces, and metrics UI |
 | Prometheus | `http://localhost:9090` | Metrics storage, queries, targets, and alert rules |
 | Tempo | `http://localhost:3200` | Distributed traces and TraceQL metrics |
 | Loki | `http://localhost:3100` | Container logs from backend templates |
@@ -116,30 +119,30 @@ documented retention, sampling, cardinality, CPU, and memory limits. Read the
 
 | Template | Dashboard |
 | --- | --- |
-| NestJS | `http://localhost:3001/d/backend-nest-template-monolith/nestjs-template-observability` |
-| AdonisJS | `http://localhost:3001/d/backend-adonis-template-monolith/adonisjs-template-observability` |
-| FastAPI | `http://localhost:3001/d/backend-fastapi-template-monolith/fastapi-template-observability` |
-| Django | `http://localhost:3001/d/backend-django-template-monolith/django-template-observability` |
-| Spring Boot | `http://localhost:3001/d/backend-spring-template-monolith/spring-template-observability` |
-| Gin | `http://localhost:3001/d/backend-gin-template-monolith/gin-template-observability` |
+| NestJS | `http://localhost:3002/d/backend-nest-template-monolith/nestjs-template-observability` |
+| AdonisJS | `http://localhost:3002/d/backend-adonis-template-monolith/adonisjs-template-observability` |
+| FastAPI | `http://localhost:3002/d/backend-fastapi-template-monolith/fastapi-template-observability` |
+| Django | `http://localhost:3002/d/backend-django-template-monolith/django-template-observability` |
+| Spring Boot | `http://localhost:3002/d/backend-spring-template-monolith/spring-template-observability` |
+| Gin | `http://localhost:3002/d/backend-gin-template-monolith/gin-template-observability` |
 
 Stack health is available at:
 
 ```text
-http://localhost:3001/d/observability-stack-health/observability-stack-health
+http://localhost:3002/d/observability-stack-health/observability-stack-health
 ```
 
 Production reliability and static delivery are available at:
 
 ```text
-http://localhost:3001/d/production-reliability/production-reliability-and-error-budgets
-http://localhost:3001/d/static-web-delivery/static-web-delivery
+http://localhost:3002/d/production-reliability/production-reliability-and-error-budgets
+http://localhost:3002/d/static-web-delivery/static-web-delivery
 ```
 
 Traces Drilldown is available at:
 
 ```text
-http://localhost:3001/a/grafana-exploretraces-app/explore
+http://localhost:3002/a/grafana-exploretraces-app/explore
 ```
 
 Known backend service names:
@@ -337,15 +340,15 @@ curl -G http://localhost:3200/api/metrics/query_range \
 | `docker compose config` | Validate Compose configuration |
 | `curl -fsS http://localhost:9090/-/ready` | Check Prometheus readiness |
 | `curl -fsS http://localhost:3200/ready` | Check Tempo readiness |
-| `curl -fsS http://localhost:3001/api/health` | Check Grafana health |
+| `curl -fsS http://localhost:3002/api/health` | Check Grafana health |
 | `curl -fsS http://localhost:3100/ready` | Check Loki readiness |
 | `curl -fsS http://localhost:12345/-/ready` | Check Alloy readiness |
 
 Provisioning smoke:
 
 ```bash
-curl -fsS 'http://localhost:3001/api/search?query=Observability'
-curl -fsS 'http://localhost:3001/api/datasources'
+curl -fsS 'http://localhost:3002/api/search?query=Observability'
+curl -fsS 'http://localhost:3002/api/datasources'
 ```
 
 Trace smoke:
